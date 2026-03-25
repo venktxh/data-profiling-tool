@@ -5,7 +5,7 @@ source("config.R")
 
 # Load all modules
 files <- list.files("R", full.names = TRUE)
-lapply(files, source)
+invisible(lapply(files, source))
 
 # Ensure data exists
 if (!file.exists(DATA_PATH)) {
@@ -23,7 +23,7 @@ profile_data(data)
 validation_results <- validate_data(data)
 
 # Step 3: LLM Suggestions
-llm_output <- get_llm_suggestions(data, API_KEY)
+llm_output <- get_llm_suggestions(data, API_KEY, GEMINI_MODEL)
 
 # Step 4: Cleaning
 cleaned_data <- clean_data(data)
